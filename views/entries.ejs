@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+        <%- include('./partials/navbar') %>
+
+    <form method="post" action="/entries/new">
+        <lable>
+            title
+        </lable>
+        <input name="title" type="text">
+
+        <lable>
+            entryBody
+        </lable>
+        <input name="entryBody" type="text">
+
+        <lable>
+            isPublic
+        </lable>
+        <input name="isPublic" type="checkbox">
+        <button type="reset">reset</button>
+        <button type="submit">submit</button>
+    </form>
+    
+</body>
+</html>

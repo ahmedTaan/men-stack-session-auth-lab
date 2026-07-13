@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Entries</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+        <%- include('./partials/navbar') %>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    title
+                </th>
+                <th>
+                    entryBody
+                </th>
+                <th>
+                    isPublic
+                </th>
+                <th>
+                    owner
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <% allEntries.forEach(entry=>{%>
+                <tr>
+                    <td><%=entry.title %></td>
+                    <td><%=entry.entryBody %></td>
+                    <td><%=entry.isPublic %></td>
+                    <td><%=entry.owner.username %></td>
+                    <% if(entry.owner._id == user._id){ %>
+                    <td><a href="/edit">Edit</a></td>
+                    <td><a href="/delete">Delete</a></td>
+                    <%}%>
+                </tr>
+                <% }) %>
+
+
+        </tbody>
+    </table>
+
+
+</body>
+
+</html>
